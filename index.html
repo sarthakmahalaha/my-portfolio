@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sarthak Mahalaha — Content Writer Portfolio</title>
+  <style>
+    /* ===== CSS RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    /* ===== THEME ===== */
+    :root {
+      --bg: #0f1220;
+      --bg-soft: #14172a;
+      --text: #e9ecf1;
+      --muted: #b6bcc8;
+      --primary: #5ab1ff;
+      --accent: #77ffde;
+      --card: #111426;
+      --shadow: rgba(0,0,0,0.4);
+      --ring: rgba(90,177,255,.35);
+    }
+    .light {
+      --bg: #f7f8fc;
+      --bg-soft: #ffffff;
+      --text: #1f2430;
+      --muted: #535b6b;
+      --primary: #2563eb;
+      --accent: #06b6d4;
+      --card: #ffffff;
+      --shadow: rgba(0,0,0,0.08);
+      --ring: rgba(37,99,235,.18);
+    }
+
+    body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; background: radial-gradient(1200px 800px at 80% -10%, rgba(90,177,255,.06), transparent), var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* ===== NAV ===== */
+    nav { position: fixed; inset: 0 0 auto 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; backdrop-filter: blur(10px); background: linear-gradient(to bottom, rgba(20,24,44,.75), rgba(20,24,44,.35)); border-bottom: 1px solid rgba(255,255,255,.06); z-index: 50; }
+    .light nav { background: linear-gradient(to bottom, rgba(255,255,255,.85), rgba(255,255,255,.65)); border-bottom-color: rgba(0,0,0,.06); }
+    .brand { font-weight: 700; letter-spacing: .5px; }
+    .nav-links a { color: var(--text); text-decoration: none; margin: 0 10px; padding: 8px 10px; border-radius: 10px; transition: .25s ease; }
+    .nav-links a:hover { background: var(--ring); }
+    .toggle { border: 0; background: var(--primary); color: white; padding: 8px 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 6px 18px var(--ring); }
+
+    /* ===== LAYOUT ===== */
+    section { min-height: 100vh; padding: 100px 20px 60px; display: grid; place-items: center; }
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+
+    /* ===== HERO ===== */
+    .hero { text-align: center; position: relative; }
+    .title { font-size: clamp(28px, 6vw, 56px); line-height: 1.1; margin: 0 0 12px; }
+    .subtitle { font-size: clamp(16px, 2.8vw, 22px); color: var(--muted); margin: 0 0 24px; }
+    .typing { display: inline-block; border-right: 3px solid var(--accent); white-space: nowrap; overflow: hidden; animation: caret 1s step-end infinite; }
+    @keyframes caret { 50% { border-color: transparent; } }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn { border: 1px solid transparent; background: linear-gradient(135deg,var(--primary),var(--accent)); color: #0b1020; font-weight: 700; padding: 12px 18px; border-radius: 12px; cursor: pointer; transition: transform .15s ease, box-shadow .3s ease; box-shadow: 0 10px 30px var(--ring); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.outline { background: transparent; color: var(--text); border-color: var(--primary); box-shadow: none; }
+
+    /* ===== REVEAL ANIMS ===== */
+    .reveal { opacity: 0; transform: translateY(24px); filter: saturate(.6); }
+    .reveal.show { opacity: 1; transform: none; filter: none; transition: opacity .7s cubic-bezier(.2,.7,0,1), transform .7s cubic-bezier(.2,.7,0,1), filter .7s; }
+
+    /* ===== ABOUT ===== */
+    .card { background: linear-gradient(180deg, var(--card), color-mix(in oklab, var(--card) 70%, transparent)); border: 1px solid rgba(255,255,255,.06); border-radius: 18px; padding: clamp(18px, 3vw, 28px); box-shadow: 0 10px 30px var(--shadow); }
+    .about p { margin: 0; font-size: 18px; }
+
+    /* ===== SKILLS ===== */
+    .skills { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .chip { padding: 10px 14px; border-radius: 999px; background: color-mix(in oklab, var(--primary) 22%, transparent); border: 1px solid var(--ring); color: var(--text); transform: scale(.9); opacity: 0; }
+    .chip.show { opacity: 1; transform: none; transition: transform .35s ease, opacity .35s ease; }
+
+    /* ===== WORK ===== */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .work-card { position: relative; overflow: hidden; border-radius: 16px; border: 1px solid rgba(255,255,255,.06); background: linear-gradient(180deg, var(--card), color-mix(in oklab, var(--card) 65%, transparent)); box-shadow: 0 10px 28px var(--shadow); padding: 20px; }
+    .work-card h3 { margin: 4px 0 8px; }
+    .work-card p { color: var(--muted); font-size: 15px; }
+    .work-card .actions { display: flex; gap: 10px; margin-top: 14px; }
+    .tag { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 22%, transparent); color: var(--text); border: 1px solid var(--ring); display: inline-block; }
+
+    /* ===== MODAL ===== */
+    .modal { position: fixed; inset: 0; display: none; place-items: center; padding: 20px; z-index: 100; }
+    .modal.open { display: grid; }
+    .backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.55); backdrop-filter: blur(3px); animation: fade .25s ease; }
+    @keyframes fade { from { opacity: 0 } }
+    .sheet { position: relative; width: min(920px, 96vw); max-height: 86vh; background: var(--bg-soft); border: 1px solid rgba(255,255,255,.06); border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.6); overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; }
+    .sheet header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .sheet header h3 { margin: 0; font-size: 20px; }
+    .sheet .content { padding: 18px; overflow: auto; }
+    .sheet .content p { margin: 0 0 12px; }
+    .sheet footer { padding: 14px 18px; display: flex; gap: 10px; border-top: 1px solid rgba(255,255,255,.06); }
+    .icon-btn { border: 0; background: color-mix(in oklab, var(--primary) 35%, transparent); color: var(--text); padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+
+    /* ===== CONTACT ===== */
+    form { display: grid; gap: 12px; margin-top: 10px; }
+    input, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: var(--bg-soft); color: var(--text); }
+    textarea { min-height: 140px; resize: vertical; }
+
+    /* ===== MISC ===== */
+    .muted { color: var(--muted); }
+    .center { text-align: center; }
+    .spacer { height: 18px; }
+    .top { position: fixed; right: 18px; bottom: 18px; border: 0; background: var(--primary); color: #061023; padding: 12px 14px; border-radius: 999px; box-shadow: 0 12px 28px var(--ring); cursor: pointer; display: none; z-index: 40; }
+    .top.show { display: inline-flex; }
+    .visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="brand">Sarthak Mahalaha</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="toggle" id="modeBtn" aria-pressed="false" aria-label="Toggle light mode">🌙</button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home">
+    <div class="container hero reveal">
+      <h1 class="title">Hi, I'm <span style="background:linear-gradient(135deg,var(--primary),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent">Sarthak Mahalaha</span></h1>
+      <p class="subtitle"><span class="typing" id="typing"></span></p>
+      <div class="cta-row" aria-label="Primary actions">
+        <a class="btn" href="#work">See My Work</a>
+        <a class="btn outline" href="#contact">Contact Me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="container about">
+      <div class="card reveal">
+        <h2 style="margin-top:0">About Me</h2>
+        <p>
+          I’m a content writer and storyteller who blends creativity with clarity. From strategy docs & business blogs to
+          scripts and human, relatable narratives — I write content that connects and converts. My focus is brand voice,
+          structure, and reader experience.
+        </p>
+        <div class="spacer"></div>
+        <p class="muted">Based in India · Open to full-time & freelance roles · Turnaround-friendly · Detail-obsessed</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="center reveal">Core Skills</h2>
+      <div class="skills" id="skillChips" aria-label="skills">
+        <span class="chip">Content Writing</span>
+        <span class="chip">Copywriting</span>
+        <span class="chip">Blog & Articles</span>
+        <span class="chip">Social Media Strategy</span>
+        <span class="chip">SEO Writing</span>
+        <span class="chip">Scriptwriting</span>
+        <span class="chip">Brand Storytelling</span>
+        <span class="chip">Content Calendars</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WORK ===== -->
+  <section id="work">
+    <div class="container">
+      <h2 class="center reveal">Selected Work</h2>
+      <p class="center muted reveal">Explore three pieces showing professional depth, creative voice, and strategy.</p>
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="work-card reveal">
+          <span class="tag">Business Article</span>
+          <h3>Tax Preparation vs. Tax Planning: Why Your Business Needs Both</h3>
+          <p>A clear, practical breakdown of compliance vs strategy — written for business owners who want fewer surprises and smarter decisions.</p>
+          <div class="actions">
+            <button class="btn" data-modal="taxModal">Read More</button>
+          </div>
+        </article>
+        <!-- Card 2 -->
+        <article class="work-card reveal">
+          <span class="tag">Creative Writing</span>
+          <h3>Cricket: “When Life Makes You Play Without Your Bumrah”</h3>
+          <p>A reflective vlog-style piece turning a match moment into a life metaphor about resilience and trusting what works.</p>
+          <div class="actions">
+            <button class="btn" data-modal="cricketModal">Read More</button>
+          </div>
+        </article>
+        <!-- Card 3 -->
+        <article class="work-card reveal">
+          <span class="tag">Social Media Strategy</span>
+          <h3>Chutney N Chillies — Instagram Strategy</h3>
+          <p>A practical café playbook: shot list, weekly workflow, saved replies, micro‑influencer plan, and publishing routines.</p>
+          <div class="actions">
+            <button class="btn" data-modal="cafeModal">Read More</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="card reveal">
+        <h2 style="margin-top:0">Let’s Work Together</h2>
+        <p class="muted">Email: <a href="mailto:sarthak@example.com" style="color:var(--primary)">sarthak.mahalaha33@gmail.com</a> · LinkedIn: <a href="#" style="color:var(--primary)">linkedin.com/in/sarthak-mahalaha</a></p>
+        <form name="contact" onsubmit="event.preventDefault(); alert('Thanks! I\'ll get back to you shortly.'); this.reset();">
+          <label class="visually-hidden" for="name">Name</label>
+          <input id="name" placeholder="Your name" required />
+          <label class="visually-hidden" for="email">Email</label>
+          <input id="email" type="email" placeholder="Your email" required />
+          <label class="visually-hidden" for="msg">Message</label>
+          <textarea id="msg" placeholder="Tell me about your project…" required></textarea>
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <button class="top" id="toTop" aria-label="Back to top">▲</button>
+
+  <!-- ===== MODALS ===== -->
+  <div class="modal" id="taxModal" role="dialog" aria-modal="true" aria-labelledby="taxTitle">
+    <div class="backdrop" data-close></div>
+    <div class="sheet" role="document">
+      <header>
+        <h3 id="taxTitle">Tax Preparation vs. Tax Planning</h3>
+        <button class="icon-btn" data-close>Close</button>
+      </header>
+      <div class="content" id="taxContent"></div>
+      <footer>
+        <button class="icon-btn" data-close>Done</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="cricketModal" role="dialog" aria-modal="true" aria-labelledby="cricketTitle">
+    <div class="backdrop" data-close></div>
+    <div class="sheet" role="document">
+      <header>
+        <h3 id="cricketTitle">Cricket — When Life Makes You Play Without Your Bumrah</h3>
+        <button class="icon-btn" data-close>Close</button>
+      </header>
+      <div class="content" id="cricketContent"></div>
+      <footer>
+        <button class="icon-btn" data-close>Done</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="modal" id="cafeModal" role="dialog" aria-modal="true" aria-labelledby="cafeTitle">
+    <div class="backdrop" data-close></div>
+    <div class="sheet" role="document">
+      <header>
+        <h3 id="cafeTitle">Chutney N Chillies — Instagram Strategy</h3>
+        <button class="icon-btn" data-close>Close</button>
+      </header>
+      <div class="content" id="cafeContent"></div>
+      <footer>
+        <button class="icon-btn" data-close>Done</button>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    /* ===== Typing Effect ===== */
+    const roles = [
+      'Content Writer · Storyteller · Creative Strategist',
+      'Blogs · Social Media · SEO · Scripts',
+      'Clarity + Personality = Impact'
+    ];
+    let ri = 0, ci = 0, dir = 1; // 1 typing, -1 deleting
+    const typingEl = document.getElementById('typing');
+    function typeLoop(){
+      const text = roles[ri];
+      ci += dir;
+      typingEl.textContent = text.slice(0, ci);
+      if (ci === text.length) { dir = -1; setTimeout(typeLoop, 1200); return; }
+      if (ci === 0) { dir = 1; ri = (ri + 1) % roles.length; }
+      setTimeout(typeLoop, dir > 0 ? 45 : 28);
+    }
+    typeLoop();
+
+    /* ===== Theme Toggle ===== */
+    const modeBtn = document.getElementById('modeBtn');
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const initLight = localStorage.getItem('theme') === 'light' || (!localStorage.getItem('theme') && prefersLight);
+    if (initLight) document.body.classList.add('light');
+    modeBtn.textContent = document.body.classList.contains('light') ? '🌙' : '☀️';
+    modeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const light = document.body.classList.contains('light');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+      modeBtn.textContent = light ? '🌙' : '☀️';
+      modeBtn.setAttribute('aria-pressed', String(light));
+    });
+
+    /* ===== Scroll Reveal ===== */
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      })
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+    // Stagger skill chips
+    const chips = [...document.querySelectorAll('.chip')];
+    const chipsIo = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ chips.forEach((c,i)=> setTimeout(()=> c.classList.add('show'), i*80)); chipsIo.unobserve(e.target); }
+      });
+    });
+    chipsIo.observe(document.getElementById('skillChips'));
+
+    /* ===== Back to Top ===== */
+    const topBtn = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=>{ topBtn.classList.toggle('show', window.scrollY > 600); });
+    topBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    /* ===== Modals ===== */
+    const openButtons = document.querySelectorAll('[data-modal]');
+    const modals = document.querySelectorAll('.modal');
+    openButtons.forEach(btn=> btn.addEventListener('click', ()=> document.getElementById(btn.dataset.modal).classList.add('open')));
+    modals.forEach(m=>{
+      m.addEventListener('click', (e)=>{ if(e.target.hasAttribute('data-close')) m.classList.remove('open'); });
+      m.querySelectorAll('[data-close]').forEach(b=> b.addEventListener('click', ()=> m.classList.remove('open')));
+      document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') m.classList.remove('open'); });
+    });
+
+    /* ===== Sample Content (embedded, scrollable) ===== */
+    const taxHTML = `
+      <p><em>Business Article</em></p>
+      <p><strong>Tax Preparation vs. Tax Planning: Why Your Business Needs Both</strong></p>
+      <p>If you run a business, you already know one thing for sure - taxes will always show up. They touch everything: your cash flow, your profits, even those small decisions you make during the year. But here’s where many business owners slip up - they think “tax season” is just about filing returns once a year and moving on.</p>
+      <p><strong>Reality check:</strong> it’s not. There’s a big difference between <strong>Tax Preparation</strong> and <strong>Tax Planning</strong>. One is about compliance, the other is about strategy. And if you want your business to grow, you need both — whether you’re a freelancer or running a team.</p>
+      <h4>What is Tax Preparation?</h4>
+      <p>It’s the gathering of all your financial records, filling out tax forms, and filing your return with the authorities. Think of it like cleaning up after a party — the year’s already happened; now you report it correctly so you stay compliant and avoid penalties.</p>
+      <ul>
+        <li>Collect income, expense, and payroll records</li>
+        <li>Claim eligible deductions and credits</li>
+        <li>File on time and stay compliant</li>
+      </ul>
+      <p>It’s reactive. The year is done — you can’t undo decisions; you just report them correctly.</p>
+      <h4>What is Tax Planning?</h4>
+      <p>It’s proactive — the decisions you make <em>during</em> the year that reduce how much tax you’ll owe. Ask things like: buy equipment now or next year? Is my business structure efficient? Can I use retirement accounts to lower taxable income? Are there credits I qualify for right now?</p>
+      <h4>Why You Need Both</h4>
+      <ul>
+        <li><strong>Preparation</strong> keeps you legal.</li>
+        <li><strong>Planning</strong> saves you money.</li>
+        <li>Together, they cut risk, boost profits, and reduce stress.</li>
+      </ul>
+      <h4>Quick Example</h4>
+      <p>Great year? With only preparation, you file and pay a big bill. With planning, you might time equipment purchases, start a retirement plan, or adjust payroll — reducing taxable income.</p>
+      <h4>Common Misconceptions</h4>
+      <ul>
+        <li>“I only need preparation.” – You’re likely overpaying.</li>
+        <li>“Planning is for big corporations.” – Small businesses benefit a lot.</li>
+        <li>“My accountant handles everything.” – Not unless you work together year‑round.</li>
+      </ul>
+      <h4>Make It Simple</h4>
+      <ul>
+        <li>Stay in touch with your accountant year‑round</li>
+        <li>Keep records clean</li>
+        <li>Review your entity structure annually</li>
+        <li>Stay updated on tax law changes</li>
+      </ul>
+      <p><strong>Bottom line:</strong> Preparation checks the past. Planning shapes the future. Smart businesses do both.</p>
+    `;
+
+    const cricketHTML = `
+      <p><em>Creative Writing / Vlog</em></p>
+      <p><strong>Cricket — “When Life Makes You Play Without Your Bumrah”</strong></p>
+      <p>You know, the last India vs England match wasn’t just about cricket for me — it felt like a life lesson unfolding. Usually, Siraj has Bumrah at the other end — a killer combo. When someone’s always got your back, you still give your best… but there’s comfort. And sometimes that comfort hides the best you have inside you.</p>
+      <p>This time… Bumrah wasn’t there. Siraj had to step up alone — and he did. It’s like he unlocked a version of himself he didn’t know existed.</p>
+      <p>There was a small moment almost no one noticed: on the last day India needed 4 wickets. A few overs were left before the new ball — commentators said it’d be easier then. But we took 2 wickets <em>before</em> the new ball. And when it was available… India didn’t take it. Because the old ball was already working.</p>
+      <p>Why replace something that’s working perfectly? That was a masterstroke. You don’t always need the shiny new thing; sometimes the trusted way is enough to win.</p>
+      <p>That’s life too. You lose people or things you rely on. It hurts. But those are the moments that force out a strength you didn’t know you had. And often, you don’t need to change everything — just trust what’s already working.</p>
+      <p>Siraj did that. India did that. Maybe we all should, a little more.</p>
+    `;
+
+    const cafeHTML = `
+      <p><em>Social Media Strategy</em></p>
+      <p><strong>Chutney N Chillies — Instagram Strategy</strong></p>
+      <h4>What to Capture (Shoot Day)</h4>
+      <ul>
+        <li><strong>Place:</strong> Exterior sign (wide + close), door‑open walk‑in, slow interior walkthrough, 3 cozy corners.</li>
+        <li><strong>Food & Drinks:</strong> Barista: grind → tamp → pour → latte art. Chef: toss → sizzle → plating → garnish. Signature dish journey; drinks with pours & fizz.</li>
+        <li><strong>People:</strong> Cheers, candid laughs, smiling staff (with consent).</li>
+      </ul>
+      <h4>Saved Replies (DMs & Comments)</h4>
+      <ul>
+        <li><strong>Menu:</strong> “Hey! Our menu is in bio. Any cravings? I can suggest something.”</li>
+        <li><strong>Booking:</strong> “No formal bookings; DM before coming and we’ll prioritize. Peak: 7–9pm.”</li>
+        <li><strong>Location:</strong> “Tap ‘Directions’ in bio.”</li>
+        <li><strong>Offers:</strong> “This week: OFF20 (Mon–Thu). Show at billing.”</li>
+        <li><strong>Reposts:</strong> “Loved your story! Can we share it and tag you?”</li>
+        <li><strong>Negative feedback:</strong> “So sorry! DM number/order time — manager will call in 10 mins.”</li>
+      </ul>
+      <h4>Influencer Program</h4>
+      <ul>
+        <li>Micro‑influencers in Indore (3k–25k, 5%+ engagement)</li>
+        <li>Invite Tue/Thu afternoons; expect 1 reel + 3–4 stories (honest)</li>
+        <li>Track posts & next‑day footfall in a simple sheet</li>
+      </ul>
+      <h4>Weekly Workflow</h4>
+      <ul>
+        <li><strong>Mon:</strong> Review last week; plan shots</li>
+        <li><strong>Tue:</strong> Shoot (4k/30fps, natural light); gather 6–8 clips + 4 photos</li>
+        <li><strong>Wed:</strong> Edit reels (9–12s, strong hook, captions), export 1080×1920</li>
+        <li><strong>Thu:</strong> Copy & design carousels (1080×1350)</li>
+        <li><strong>Fri:</strong> Share previews by 3pm</li>
+        <li><strong>Weekend:</strong> Publish & reply within 1 hr; update bio; maintain highlights & hashtags</li>
+      </ul>
+      <p class="muted">Team alignment is key — confirm shorts right after the shoot and keep owner/chefs looped in.</p>
+    `;
+
+    document.getElementById('taxContent').innerHTML = taxHTML;
+    document.getElementById('cricketContent').innerHTML = cricketHTML;
+    document.getElementById('cafeContent').innerHTML = cafeHTML;
+  </script>
+</body>
+</html>
